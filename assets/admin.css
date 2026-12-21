@@ -1,0 +1,99 @@
+/* FormArrived admin — Cobalt #2563EB accent, Inter/system typography, 1px slate borders. */
+.fa-wrap {
+	--fa-cobalt: #2563EB;
+	--fa-cobalt-hover: #1D4ED8;
+	--fa-slate-border: #E2E8F0;
+	--fa-slate-text: #0F172A;
+	--fa-muted: #64748B;
+	--fa-bg: #F8FAFC;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: var(--fa-slate-text);
+	max-width: 1100px;
+	font-variant-numeric: tabular-nums;
+}
+.fa-wrap * { box-sizing: border-box; }
+.fa-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 16px 0;
+	border-bottom: 1px solid var(--fa-slate-border);
+	margin-bottom: 16px;
+}
+.fa-title { font-size: 24px; font-weight: 700; margin: 0; color: var(--fa-slate-text); }
+.fa-sub { margin: 4px 0 0; color: var(--fa-muted); }
+.fa-sub a { color: var(--fa-cobalt); text-decoration: none; }
+.fa-badge { border: 1px solid var(--fa-slate-border); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; background: #fff; }
+.fa-badge-ok { color: #166534; border-color: #BBF7D0; }
+.fa-badge-warn { color: #92400E; border-color: #FDE68A; }
+.fa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fa-card {
+	background: #fff;
+	border: 1px solid var(--fa-slate-border);
+	border-radius: 10px;
+	padding: 16px 18px;
+	margin: 0 0 16px;
+}
+.fa-card h2 { font-size: 16px; margin: 0 0 10px; padding: 0; color: var(--fa-slate-text); }
+.fa-muted { color: var(--fa-muted); font-size: 13px; }
+.fa-label { display: block; font-weight: 600; margin-bottom: 4px; }
+.fa-input {
+	width: 100%;
+	max-width: 360px;
+	border: 1px solid #CBD5E1;
+	border-radius: 6px;
+	padding: 6px 10px;
+	margin-bottom: 10px;
+	font-family: inherit;
+}
+.fa-input:focus { border-color: var(--fa-cobalt); outline: 2px solid #BFDBFE; }
+.fa-wrap .button.fa-btn,
+.fa-wrap .fa-btn {
+	background: var(--fa-cobalt);
+	border: 1px solid var(--fa-cobalt);
+	color: #fff;
+	border-radius: 6px;
+	font-weight: 600;
+}
+.fa-wrap .button.fa-btn:hover { background: var(--fa-cobalt-hover); border-color: var(--fa-cobalt-hover); color: #fff; }
+.fa-wrap .button.fa-btn-secondary {
+	background: #fff;
+	border: 1px solid var(--fa-cobalt);
+	color: var(--fa-cobalt);
+	border-radius: 6px;
+	font-weight: 600;
+}
+.fa-inline-form { margin: 8px 0; }
+.fa-check { margin: 0 0 6px; }
+.fa-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fa-kpi { border: 1px solid var(--fa-slate-border); border-radius: 8px; padding: 12px; background: var(--fa-bg); display: flex; flex-direction: column; gap: 4px; }
+.fa-kpi-label { color: var(--fa-muted); font-size: 12px; }
+.fa-kpi-value { font-size: 22px; font-weight: 700; color: var(--fa-cobalt); }
+.fa-kpi-small { font-size: 14px; }
+.fa-table-wrap { overflow-x: auto; border: 1px solid var(--fa-slate-border); border-radius: 8px; margin-bottom: 12px; }
+.fa-table { width: 100%; border-collapse: collapse; background: #fff; }
+.fa-table th, .fa-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--fa-slate-border); vertical-align: middle; }
+.fa-table th { background: var(--fa-bg); font-weight: 600; color: #334155; }
+.fa-table tbody tr:last-child td { border-bottom: 0; }
+.fa-footer { border-top: 1px solid var(--fa-slate-border); padding: 14px 0; color: var(--fa-muted); font-size: 13px; }
+.fa-footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.fa-footer a { color: var(--fa-cobalt); text-decoration: none; }
+.fa-footer a:hover { text-decoration: underline; }
+
+/* 390px mobile-safe WP Admin layout. */
+@media screen and (max-width: 782px) {
+	.fa-grid { grid-template-columns: 1fr; }
+	.fa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.fa-wrap .button { width: 100%; text-align: center; }
+	.fa-input { max-width: 100%; }
+}
+@media screen and (max-width: 480px) {
+	.fa-table thead { display: none; }
+	.fa-table, .fa-table tbody, .fa-table tr, .fa-table td { display: block; width: 100%; }
+	.fa-table tr { border-bottom: 1px solid var(--fa-slate-border); padding: 6px 0; }
+	.fa-table td { border-bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px; overflow-wrap: anywhere; }
+	.fa-table td::before { content: attr(data-label); color: var(--fa-muted); font-weight: 600; flex: 0 0 auto; }
+	.fa-table-wrap { overflow-x: hidden; }
+}
