@@ -59,14 +59,21 @@ function formarrived_uninstall_site() {
  */
 function formarrived_uninstall_cleanup() {
 	if ( is_multisite() ) {
-		$fa_site_ids = get_sites( array( 'fields' => 'ids', 'number' => 0 ) );
+		// Current network only: get_sites() otherwise returns every network's sites.
+		$fa_site_ids = get_sites(
+			array(
+				'fields'     => 'ids',
+				'number'     => 0,
+				'network_id' => get_current_network_id(),
+			)
+		);
 		foreach ( $fa_site_ids as $fa_site_id ) {
 			switch_to_blog( (int) $fa_site_id );
 			formarrived_uninstall_site();
 			restore_current_blog();
 		}
 		unset( $fa_site_ids, $fa_site_id );
-		delete_site_option( 'formarrived_settings' );
+		delete_network_option( get_current_network_id(), 'formarrived_settings' );
 	} else {
 		formarrived_uninstall_site();
 	}
